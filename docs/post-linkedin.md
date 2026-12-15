@@ -17,7 +17,7 @@ Por isso construí um protótipo com regras que não podem ser quebradas:
 
 O que mais me ensinou: a IA "lembra" da lei antiga. Mesmo com o trecho da Constituição dizendo 40 horas semanais, o modelo insistia em 44. A solução foi tratar a fonte como verdade: ele copia os números do trecho, tem limite de buscas e é obrigado a responder com o que encontrou.
 
-🛠️ Next.js, TypeScript, Tailwind, Vercel AI SDK, Gemini, RAG com BM25 e Vitest. Custo zero.
+🛠️ Ferramentas: construí com Next.js e TypeScript (site e cálculos), Tailwind (visual), Vercel AI SDK com o Gemini do Google (a IA que conversa), uma busca RAG nas leis oficiais (para a IA responder só com o que está na base) e Vitest (testes automáticos). Tudo em planos gratuitos, com custo zero.
 
 É um protótipo educativo, ainda em validação. Para pagar ou assinar, procure um contador ou advogado.
 
