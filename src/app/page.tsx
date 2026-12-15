@@ -18,6 +18,7 @@ const SUGESTOES = [
 
 const PASSOS: Record<string, string> = {
   buscarFontes: "Consultando as fontes oficiais",
+  canaisOficiais: "Separando links oficiais para acompanhar",
   obterRoteiro: "Preparando as perguntas",
   calcularFerias: "Calculando férias",
   calcularDecimoTerceiro: "Calculando 13º",
@@ -30,7 +31,10 @@ function mensagemDeErro(erro: Error): string {
   try {
     const corpo = JSON.parse(erro.message);
     if (corpo?.erro) return corpo.erro;
-  } catch {}
+  } catch {
+    // Erros no meio da resposta chegam como texto simples, já em português.
+    if (erro.message && erro.message.length < 300) return erro.message;
+  }
   return "Não consegui responder agora. Tente de novo em instantes.";
 }
 

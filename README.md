@@ -24,6 +24,7 @@ Um assistente com regras que nunca podem ser quebradas:
 | Regra | Como foi garantida |
 |---|---|
 | Só responde com fontes oficiais | Busca (RAG) numa base com 2.502 trechos de 19 documentos oficiais (Planalto, gov.br). Fora disso: _"Não encontrei isso nas fontes oficiais da minha base."_ |
+| Mudanças futuras não viram "previsão" | Perguntas sobre propostas (ex.: fim da escala 6x1) mostram a regra vigente e links **oficiais** para acompanhar (Câmara, Senado, DOU, MTE, eSocial), configurados em [`src/config/canais-oficiais.json`](src/config/canais-oficiais.json) |
 | Toda resposta cita a fonte | Cada trecho guarda documento, artigo, link (com âncora do artigo) e data de conferência |
 | **A IA nunca faz conta** | Cálculos em funções TypeScript determinísticas, com **92 testes automáticos** conferidos à mão. O resultado aparece num cartão desenhado direto do retorno da função: os números nem passam pela IA |
 | Tabelas versionadas | INSS, IRRF e salário mínimo em JSON com vigência, fonte, link e data. Competência sem tabela → o sistema **recusa** calcular |

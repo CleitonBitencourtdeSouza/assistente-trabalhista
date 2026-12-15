@@ -1,0 +1,35 @@
+{
+  "observacao": "Canais oficiais para acompanhar propostas e mudanças que ainda não viraram norma vigente. {termo} é trocado pelo assunto da pergunta. Links conferidos em 2026-12-15.",
+  "canais": [
+    {
+      "nome": "Câmara dos Deputados — busca de propostas",
+      "paraQue": "Projetos de lei e PECs em tramitação (situação, votações, texto)",
+      "url": "https://www.camara.leg.br/busca-portal?termo={termo}"
+    },
+    {
+      "nome": "Senado Federal — busca",
+      "paraQue": "Projetos e PECs em análise no Senado",
+      "url": "https://www6g.senado.leg.br/busca/?q={termo}"
+    },
+    {
+      "nome": "Portal da Legislação (Presidência da República)",
+      "paraQue": "Leis, decretos e medidas provisórias já publicados",
+      "url": "https://portaldalegislacao.presidencia.gov.br/"
+    },
+    {
+      "nome": "Imprensa Nacional — Diário Oficial da União",
+      "paraQue": "Publicação oficial de leis, decretos e portarias (data em que passam a valer)",
+      "url": "https://www.gov.br/imprensanacional/pt-br"
+    },
+    {
+      "nome": "Ministério do Trabalho e Emprego — notícias",
+      "paraQue": "Comunicados oficiais sobre mudanças trabalhistas",
+      "url": "https://www.gov.br/trabalho-e-emprego/pt-br/noticias-e-conteudo"
+    },
+    {
+      "nome": "eSocial — notícias",
+      "paraQue": "Mudanças de leiaute, prazos e orientações do eSocial",
+      "url": "https://www.gov.br/esocial/pt-br/noticias"
+    }
+  ]
+}

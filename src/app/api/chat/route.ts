@@ -73,6 +73,7 @@ export async function POST(req: Request) {
     tools: ferramentas,
     stopWhen: isStepCount(8),
     temperature: 0.2,
+    maxRetries: 4, // o plano gratuito às vezes responde 503 (alta demanda)
   });
 
   return createUIMessageStreamResponse({
@@ -81,6 +82,9 @@ export async function POST(req: Request) {
       onError: (erro) => {
         console.error("[chat]", erro);
         const texto = String((erro as Error)?.message ?? erro);
+        if (/high demand|unavailable|overloaded|503/i.test(texto)) {
+          return "A IA gratuita está sobrecarregada neste momento (instabilidade do provedor). Clique em Tentar de novo em alguns segundos.";
+        }
         if (/quota|rate|429|exhausted/i.test(texto)) {
           return "O limite gratuito da IA foi atingido por agora. Tente de novo mais tarde.";
         }

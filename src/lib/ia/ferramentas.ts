@@ -12,7 +12,10 @@ import { calcularHorasExtras, entradaHorasExtrasSchema } from "@/lib/calculos/ho
 import { calcularIntermitente, entradaIntermitenteSchema } from "@/lib/calculos/intermitente";
 import { calcularRescisao, entradaRescisaoSchema } from "@/lib/calculos/rescisao";
 import type { Resultado } from "@/lib/calculos/base";
+import canaisJson from "@/config/canais-oficiais.json";
 import { CALCULOS, ROTEIROS } from "./entrevistas";
+
+const DOCUMENTOS = ["clt", "domestico", "constituicao", "fgts", "inss", "irrf", "13", "esocial"] as const;
 
 export type SaidaCalculo = { resultado: Resultado } | { erro: string };
 
@@ -39,8 +42,10 @@ export const ferramentas = {
     inputSchema: z.object({
       consulta: z.string().min(2).describe("Palavras-chave ou artigo, ex.: 'abono pecuniário férias' ou 'art. 484-A CLT'"),
       documento: z
-        .enum(["clt", "domestico", "constituicao", "fgts", "inss", "irrf", "13", "esocial"])
-        .optional()
+        .preprocess(
+          (v) => (typeof v === "string" && DOCUMENTOS.includes(v as never) ? v : undefined),
+          z.enum(DOCUMENTOS).optional(),
+        )
         .describe("Opcional: restringe a busca a um documento"),
     }),
     execute: async ({ consulta, documento }) => {
@@ -58,6 +63,22 @@ export const ferramentas = {
         })),
       };
     },
+  }),
+
+  canaisOficiais: tool({
+    description:
+      "Devolve links OFICIAIS (Câmara, Senado, Diário Oficial, Ministério do Trabalho, eSocial) para acompanhar um assunto. Use quando a pergunta for sobre proposta, projeto, PEC, notícia ou mudança futura, ou quando buscarFontes não encontrar a resposta.",
+    inputSchema: z.object({
+      termo: z.string().min(2).max(80).describe("Assunto curto para a busca, ex.: 'escala 6x1'"),
+    }),
+    execute: async ({ termo }) => ({
+      aviso: "Estes são canais oficiais para acompanhar o assunto. Eles não confirmam se ou quando uma mudança vai valer.",
+      canais: canaisJson.canais.map((c) => ({
+        nome: c.nome,
+        paraQue: c.paraQue,
+        link: c.url.replace("{termo}", encodeURIComponent(termo)),
+      })),
+    }),
   }),
 
   obterRoteiro: tool({
