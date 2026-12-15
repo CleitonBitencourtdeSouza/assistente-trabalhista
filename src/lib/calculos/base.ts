@@ -131,7 +131,7 @@ export const REF = {
   L7713_6_V: ref("Lei 7.713/1988", "Art. 6º, V (isenção de IR sobre aviso prévio e indenização por despedida)", `${URL.l7713}#art6`),
   L15270_13: ref("Lei 9.250/1995 (red. Lei 15.270/2025)", "Art. 3º-A, § 3º (redução também no 13º)", URL.l15270),
   L605_7: ref("Lei 605/1949", "Art. 7º (remuneração do repouso semanal, com horas extras habituais)", `${URL.l605}#art7`),
-  L12506_1: ref("Lei 12.506/2011", "Art. 1º (aviso prévio: 30 dias + 3 por ano, até 90)", `${URL.l12506}#art1`),
+  L12506_1: ref("Lei 12.506/2011", "Art. 1º (aviso prévio: 30 dias + 3 por ano, até 90)", URL.l12506),
 } as const;
 
 // ---------- formato do resultado ----------
