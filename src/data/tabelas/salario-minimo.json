@@ -1,0 +1,16 @@
+[
+  {
+    "inicio": "2026-01",
+    "fim": "2026-12",
+    "mensal": 1621.0,
+    "diario": 54.04,
+    "horario": 7.37,
+    "fonte": {
+      "documento": "Decreto 12.797/2025",
+      "local": "Art. 1º e parágrafo único",
+      "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12797.htm"
+    },
+    "conferidoEm": "2026-12-15",
+    "observacao": "Fim em 2026-12 porque o valor de 2027 ainda não foi publicado (conferido em 2026-12-15)."
+  }
+]

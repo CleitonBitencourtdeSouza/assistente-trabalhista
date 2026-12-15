@@ -1,0 +1,20 @@
+[
+  {
+    "inicio": "2026-01",
+    "fim": "2026-12",
+    "faixas": [
+      { "ate": 1621.0, "aliquota": 0.075 },
+      { "ate": 2902.84, "aliquota": 0.09 },
+      { "ate": 4354.27, "aliquota": 0.12 },
+      { "ate": 8475.55, "aliquota": 0.14 }
+    ],
+    "teto": 8475.55,
+    "fonte": {
+      "documento": "Portaria Interministerial MPS/MF nº 13/2026 (DOU 12/01/2026)",
+      "local": "Art. 2º (teto), Art. 7º e Anexo II (faixas)",
+      "link": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/PortariaInterministerialMPSMF13de9dejaneirode2026.pdf"
+    },
+    "conferidoEm": "2026-12-15",
+    "observacao": "Fim em 2026-12 porque a portaria de 2027 ainda não foi publicada (conferido em 2026-12-15)."
+  }
+]

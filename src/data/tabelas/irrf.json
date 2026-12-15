@@ -1,0 +1,41 @@
+[
+  {
+    "inicio": "2026-01",
+    "fim": "2026-12",
+    "faixas": [
+      { "ate": 2428.8, "aliquota": 0, "deduzir": 0 },
+      { "ate": 2826.65, "aliquota": 0.075, "deduzir": 182.16 },
+      { "ate": 3751.05, "aliquota": 0.15, "deduzir": 394.16 },
+      { "ate": 4664.68, "aliquota": 0.225, "deduzir": 675.49 },
+      { "ate": null, "aliquota": 0.275, "deduzir": 908.73 }
+    ],
+    "deducaoPorDependente": 189.59,
+    "descontoSimplificado": 607.2,
+    "redutor": {
+      "isencaoAte": 5000.0,
+      "reducaoMaximaAteIsencao": 312.89,
+      "transicaoAte": 7350.0,
+      "constante": 978.62,
+      "fator": 0.133145
+    },
+    "fontes": [
+      {
+        "documento": "Lei 11.482/2007",
+        "local": "Art. 1º, inciso XII (tabela a partir de maio/2025)",
+        "link": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/lei/l11482.htm"
+      },
+      {
+        "documento": "Lei 9.250/1995",
+        "local": "Art. 4º, III, \"i\" (dependente) e § 2º (desconto simplificado = 25% de R$ 2.428,80)",
+        "link": "https://www.planalto.gov.br/ccivil_03/leis/l9250.htm#art4"
+      },
+      {
+        "documento": "Lei 9.250/1995, com redação da Lei 15.270/2025",
+        "local": "Art. 3º-A (redução mensal a partir de jan/2026)",
+        "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15270.htm"
+      }
+    ],
+    "conferidoEm": "2026-12-15",
+    "observacao": "Fim em 2026-12 por prudência: tabelas de 2027 ainda não conferidas."
+  }
+]
