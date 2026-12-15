@@ -1,0 +1,17 @@
+{
+  "calculo": "ferias",
+  "titulo": "Férias (gozo)",
+  "ferramenta": "calcularFerias",
+  "introducao": "Vou te fazer algumas perguntas, uma de cada vez, para calcular as férias.",
+  "perguntas": [
+    { "campo": "vinculo", "pergunta": "Qual é o tipo de vínculo? (CLT comum, empregada(o) doméstica(o), aprendiz ou temporário)", "ajuda": "Intermitente tem cálculo próprio: as férias são pagas a cada convocação." },
+    { "campo": "salario", "pergunta": "Como é o salário: valor mensal, por hora ou por dia? Qual o valor?", "ajuda": "Se for por hora, pergunte também quantas horas por mês (jornada fixa: 220h para 44h/semana; jornada variável: a média do período aquisitivo)." },
+    { "campo": "horasSemanaisTempoParcial", "pergunta": "Trabalha em tempo parcial (até 25 horas por semana)? Se sim, quantas horas por semana?", "apenasVinculos": ["domestico"] },
+    { "campo": "periodoAquisitivo", "pergunta": "Qual a data de admissão? (para identificar o período aquisitivo)", "ajuda": "Não entra na conta, mas confirma se o direito às férias já foi adquirido (12 meses)." },
+    { "campo": "faltasInjustificadas", "pergunta": "Quantas faltas SEM justificativa houve no período aquisitivo?", "ajuda": "Atestado médico e faltas legais não contam." },
+    { "campo": "diasAbono", "pergunta": "Vai vender parte das férias (abono pecuniário)? Quantos dias?", "ajuda": "Máximo de 1/3 dos dias de férias (ex.: 10 de 30)." },
+    { "campo": "mediaVariaveis", "pergunta": "Recebe valores que variam, como hora extra, adicional noturno ou comissão? Se sim, qual a média mensal no período?", "ajuda": "Se não souber a média, some os valores do período e divida pelo número de meses." },
+    { "campo": "dependentes", "pergunta": "Quantos dependentes para o Imposto de Renda?" },
+    { "campo": "dataInicio", "pergunta": "Qual a data de início das férias?", "ajuda": "Define a tabela de INSS e IRRF usada." }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "calculo": "decimo-terceiro",
+  "titulo": "13º salário",
+  "ferramenta": "calcularDecimoTerceiro",
+  "introducao": "Vou te fazer algumas perguntas, uma de cada vez, para calcular o 13º.",
+  "perguntas": [
+    { "campo": "vinculo", "pergunta": "Qual é o tipo de vínculo? (CLT comum, doméstica(o), aprendiz ou temporário)", "ajuda": "Intermitente recebe o 13º proporcional a cada convocação." },
+    { "campo": "salario", "pergunta": "Como é o salário: mensal, por hora ou por dia? Qual o valor?" },
+    { "campo": "admissao", "pergunta": "Qual a data de admissão?" },
+    { "campo": "ano", "pergunta": "O 13º é de qual ano?" },
+    { "campo": "mesesPerdidosPorFaltas", "pergunta": "Teve algum mês em que, por faltas SEM justificativa, trabalhou menos de 15 dias? Quantos meses?" },
+    { "campo": "mediaVariaveis", "pergunta": "Recebe valores variáveis (hora extra, comissão, adicional noturno)? Qual a média mensal no ano?" },
+    { "campo": "adiantamentoJaPago", "pergunta": "A 1ª parcela já foi paga? Se sim, qual valor?", "ajuda": "Se não souber, eu calculo a 1ª parcela pela regra da lei." },
+    { "campo": "dependentes", "pergunta": "Quantos dependentes para o Imposto de Renda?" }
+  ]
+}

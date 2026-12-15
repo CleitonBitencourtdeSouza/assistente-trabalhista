@@ -1,0 +1,20 @@
+{
+  "calculo": "rescisao",
+  "titulo": "Rescisão",
+  "ferramenta": "calcularRescisao",
+  "introducao": "Vou te fazer algumas perguntas, uma de cada vez, para calcular a rescisão.",
+  "perguntas": [
+    { "campo": "vinculo", "pergunta": "Qual é o tipo de vínculo? (CLT comum, doméstica(o), aprendiz ou temporário)" },
+    { "campo": "tipo", "pergunta": "Qual foi o motivo do desligamento? (dispensa sem justa causa, pedido de demissão, justa causa, acordo entre as partes ou fim do contrato com prazo determinado)", "ajuda": "Aprendiz e temporário costumam ser 'fim do contrato'." },
+    { "campo": "salario", "pergunta": "Como é o salário: mensal, por hora ou por dia? Qual o valor?" },
+    { "campo": "admissao", "pergunta": "Qual a data de admissão?" },
+    { "campo": "desligamento", "pergunta": "Qual foi (ou será) o último dia de trabalho?" },
+    { "campo": "aviso", "pergunta": "Como fica o aviso prévio? (indenizado ou trabalhado; no pedido de demissão: trabalhado, não cumprido ou dispensado pela empresa)", "apenasSe": "tipo em sem_justa_causa, acordo ou pedido_demissao" },
+    { "campo": "diasFeriasVencidas", "pergunta": "Tem férias vencidas que não foram tiradas? Quantos dias?" },
+    { "campo": "faltasPeriodoAtual", "pergunta": "Quantas faltas SEM justificativa desde o último aniversário de admissão?" },
+    { "campo": "mediaVariaveis", "pergunta": "Recebia hora extra ou outros valores variáveis com frequência? Qual a média mensal?" },
+    { "campo": "adiantamento13Pago", "pergunta": "A 1ª parcela do 13º deste ano já foi paga? Qual valor?" },
+    { "campo": "saldoFgts", "pergunta": "Sabe o saldo do FGTS para fins rescisórios (extrato da Caixa)? É usado para a multa.", "apenasSe": "tipo em sem_justa_causa ou acordo, e vínculo diferente de doméstico" },
+    { "campo": "dependentes", "pergunta": "Quantos dependentes para o Imposto de Renda?" }
+  ]
+}

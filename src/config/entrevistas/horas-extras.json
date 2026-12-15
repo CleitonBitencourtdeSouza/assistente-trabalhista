@@ -1,0 +1,15 @@
+{
+  "calculo": "horas-extras",
+  "titulo": "Horas extras e DSR",
+  "ferramenta": "calcularHorasExtras",
+  "introducao": "Vou te fazer algumas perguntas, uma de cada vez, para calcular as horas extras do mês.",
+  "perguntas": [
+    { "campo": "salarioMensal", "pergunta": "Qual o salário mensal? (ou, se for horista, o valor da hora)" },
+    { "campo": "divisor", "pergunta": "Qual a jornada semanal do contrato? (44h → divisor 220; 40h → 200; 36h → 180)" },
+    { "campo": "horasExtras", "pergunta": "Quantas horas extras no mês e com qual adicional? (ex.: 10h a 50% e 4h a 100% em domingo/feriado)", "ajuda": "O mínimo legal é 50%; a convenção coletiva pode prever mais." },
+    { "campo": "diasUteis", "pergunta": "Quantos dias úteis teve o mês?" },
+    { "campo": "domingosEFeriados", "pergunta": "Quantos domingos e feriados teve o mês?" },
+    { "campo": "competencia", "pergunta": "Qual o mês e ano?" },
+    { "campo": "dependentes", "pergunta": "Quantos dependentes para o Imposto de Renda?" }
+  ]
+}

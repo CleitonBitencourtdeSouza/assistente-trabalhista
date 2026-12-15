@@ -1,0 +1,14 @@
+{
+  "calculo": "intermitente",
+  "titulo": "Pagamento de convocação (intermitente)",
+  "ferramenta": "calcularIntermitente",
+  "introducao": "Vou te fazer algumas perguntas, uma de cada vez, sobre a convocação.",
+  "perguntas": [
+    { "campo": "valorHora", "pergunta": "Qual o valor da hora no contrato?" },
+    { "campo": "horasTrabalhadas", "pergunta": "Quantas horas foram trabalhadas nesta convocação?" },
+    { "campo": "diasTrabalhados", "pergunta": "Em quantos dias?" },
+    { "campo": "diasDescanso", "pergunta": "Quantos domingos/feriados de descanso caíram dentro do período da convocação?" },
+    { "campo": "dataPagamento", "pergunta": "Qual a data do pagamento?" },
+    { "campo": "dependentes", "pergunta": "Quantos dependentes para o Imposto de Renda?" }
+  ]
+}
