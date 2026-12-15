@@ -121,6 +121,9 @@ export default function Pagina() {
             placeholder="Escreva sua dúvida…"
             maxLength={2000}
             aria-label="Mensagem"
+            lang="pt-BR"
+            spellCheck
+            autoComplete="off"
             className="min-w-0 flex-1 rounded-xl border border-gray-300 px-3 py-2.5 text-base outline-none focus:border-marca-600 focus:ring-2 focus:ring-marca-100 sm:text-sm"
           />
           {ocupado ? (

@@ -3,6 +3,7 @@
  * a "IA" pede o cálculo de férias, a rota executa a calculadora de verdade e
  * devolve o resultado no stream. Também confere a remoção de CPF (LGPD).
  */
+import type { LanguageModelV4StreamPart } from "@ai-sdk/provider";
 import { simulateReadableStream } from "ai";
 import { MockLanguageModelV4 } from "ai/test";
 import { describe, expect, it, vi } from "vitest";
@@ -19,7 +20,7 @@ const modelo = new MockLanguageModelV4({
   doStream: async (opcoes) => {
     promptsRecebidos.push(JSON.stringify(opcoes.prompt));
     chamada++;
-    const chunks =
+    const chunks: LanguageModelV4StreamPart[] =
       chamada === 1
         ? [
             {
