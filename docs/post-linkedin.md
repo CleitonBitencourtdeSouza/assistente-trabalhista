@@ -9,7 +9,7 @@ Na internet, as respostas vêm sem fonte ou com tabela velha. E os chatbots de I
 Por isso construí um protótipo com regras que não podem ser quebradas:
 
 ✅ Só responde com fontes oficiais (Constituição, CLT, leis do FGTS, INSS e IRRF, decretos, portarias do MTE e Manual do eSocial) e cita o artigo com link
-✅ A IA não faz conta: férias, 13º, rescisão e horas extras são calculados por código TypeScript com 107 testes automáticos, conferidos à mão
+✅ Calcula férias, 13º, rescisão e horas extras, mostrando o passo a passo e a lei de cada etapa, e sempre pede para confirmar com a contabilidade ou o setor responsável. A conta não fica no "chute" da IA: roda em código testado, com 107 testes conferidos à mão
 ✅ Tabelas de INSS e IRRF com vigência: se não existe tabela para o mês, ele se recusa a calcular
 ✅ Em casos práticos, age como alguém do DP: aplica a regra ao caso, dá a conclusão, pede para confirmar com a contabilidade e oferece o cálculo
 ✅ Já tem a EC 141/2026 (fim da escala 6x1) e as portarias do MTE, inclusive a 2.184/2026
