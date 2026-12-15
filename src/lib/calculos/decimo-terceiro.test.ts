@@ -1,5 +1,5 @@
 /**
- * Casos de 13º salário conferidos à mão (para o Cleiton validar).
+ * Casos de 13º salário conferidos à mão.
  */
 import { describe, expect, it } from "vitest";
 import { avosDecimoTerceiro, calcularDecimoTerceiro } from "./decimo-terceiro";

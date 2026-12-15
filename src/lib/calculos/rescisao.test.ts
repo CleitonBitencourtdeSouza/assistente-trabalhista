@@ -1,5 +1,5 @@
 /**
- * Casos de rescisão conferidos à mão (para o Cleiton validar).
+ * Casos de rescisão conferidos à mão.
  */
 import { describe, expect, it } from "vitest";
 import { avosFerias, calcularRescisao, diasAvisoPrevio } from "./rescisao";

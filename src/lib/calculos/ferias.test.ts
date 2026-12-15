@@ -1,5 +1,5 @@
 /**
- * Casos de férias conferidos à mão (para o Cleiton validar).
+ * Casos de férias conferidos à mão.
  */
 import { describe, expect, it } from "vitest";
 import { calcularFerias, diasDeFeriasPorFaltas } from "./ferias";
