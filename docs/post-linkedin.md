@@ -1,25 +1,28 @@
-# Rascunho: post para o LinkedIn
+# Post para o LinkedIn
 
-Depois de anos no suporte de folha de pagamento e eSocial, eu sempre ouvia as mesmas perguntas: "quanto dá minha rescisão?", "posso vender 10 dias de férias?".
+🚧 Protótipo: Assistente Trabalhista, um chat sobre eSocial e CLT que não inventa lei
 
-Na internet, as respostas vêm sem fonte, com tabela velha. Os chatbots de IA erram conta e inventam artigo de lei.
+Sou estudante de Sistemas de Informação e tenho experiência em suporte de folha de pagamento e eSocial. As mesmas dúvidas aparecem sempre: "quanto dá minha rescisão?", "quem faltou no mês perde o 13º?", "quando acaba a escala 6x1?".
 
-Então construí o **Assistente Trabalhista**, um chat gratuito com regras que nunca podem ser quebradas:
+Na internet, as respostas vêm sem fonte ou com tabela velha. E os chatbots de IA erram conta e citam artigo que não existe.
 
-✅ Só responde com base em fontes oficiais (CLT, LC 150, leis do FGTS, INSS, IRRF, Manual do eSocial…) e sempre cita o artigo com link
-✅ A IA **não faz conta**: todo cálculo roda em funções TypeScript com 92 testes automáticos, conferidos à mão
-✅ Tabelas de INSS e IRRF com vigência e fonte. Se a tabela do mês não existe, o sistema se recusa a calcular
-✅ Entrevista guiada: o chat faz uma pergunta por vez antes de calcular férias, 13º, rescisão, horas extras ou intermitente
-✅ Já considera a redução do IRRF da Lei 15.270/2025 (isenção até R$ 5 mil)
+Por isso construí um protótipo com regras que não podem ser quebradas:
+
+✅ Só responde com fontes oficiais (Constituição, CLT, leis do FGTS, INSS e IRRF, decretos, portarias do MTE e Manual do eSocial) e cita o artigo com link
+✅ A IA não faz conta: férias, 13º, rescisão e horas extras são calculados por código TypeScript com 107 testes automáticos, conferidos à mão
+✅ Tabelas de INSS e IRRF com vigência: se não existe tabela para o mês, ele se recusa a calcular
+✅ Em casos práticos, age como alguém do DP: aplica a regra ao caso, dá a conclusão, pede para confirmar com a contabilidade e oferece o cálculo
+✅ Já tem a EC 141/2026 (fim da escala 6x1) e as portarias do MTE, inclusive a 2.184/2026
 ✅ LGPD: CPF, e-mail e telefone são apagados antes de chegar à IA
 
-🛠️ Next.js 16, TypeScript, Tailwind, Vercel AI SDK, RAG com BM25, Vitest, Upstash. Custo zero.
+O que mais me ensinou: a IA "lembra" da lei antiga. Mesmo com o trecho da Constituição dizendo 40 horas semanais, o modelo insistia em 44. A solução foi tratar a fonte como verdade: ele copia os números do trecho, tem limite de buscas e é obrigado a responder com o que encontrou.
 
-O que mais me ensinou: **conferir a fonte primária muda o resultado**. O regulamento do 13º que eu tinha na cabeça (Decreto 57.155/65) foi revogado em 2021, e o atual traz uma regra diferente para o adiantamento de quem foi admitido no meio do ano.
+🛠️ Next.js, TypeScript, Tailwind, Vercel AI SDK, Gemini, RAG com BM25 e Vitest. Custo zero.
 
-🔗 Teste aqui: [link]
-💻 Código: [link do GitHub]
+É um protótipo educativo, ainda em validação. Para pagar ou assinar, procure um contador ou advogado.
 
-É uma ferramenta educativa. Para pagar ou assinar, procure um contador ou advogado. 😉
+💻 Código aberto: https://github.com/CleitonBitencourtdeSouza/assistente-trabalhista
 
-#NextJS #TypeScript #IA #eSocial #DepartamentoPessoal #FolhaDePagamento #DesenvolvimentoWeb
+Feedback de quem é de DP, contabilidade ou desenvolvimento é muito bem-vindo! 🙌
+
+#eSocial #DepartamentoPessoal #FolhaDePagamento #IA #NextJS #TypeScript #DesenvolvimentoWeb
