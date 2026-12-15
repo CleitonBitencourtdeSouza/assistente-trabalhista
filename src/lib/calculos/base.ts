@@ -106,6 +106,8 @@ export const REF = {
   CF_7_XVI: ref("Constituição Federal", "Art. 7º, XVI (hora extra de no mínimo 50%)", `${URL.cf}#art7`),
   CLT_59: ref("CLT", "Art. 59, § 1º (adicional de hora extra)", `${URL.clt}#art59`),
   CLT_130: ref("CLT", "Art. 130 (dias de férias conforme as faltas)", `${URL.clt}#art130`),
+  CLT_131: ref("CLT", "Art. 131 (ausências que não contam como falta para férias)", `${URL.clt}#art131`),
+  CLT_473: ref("CLT", "Art. 473 (faltas permitidas sem prejuízo do salário)", `${URL.clt}#art473`),
   CLT_142: ref("CLT", "Art. 142 (remuneração e médias nas férias)", `${URL.clt}#art142`),
   CLT_143: ref("CLT", "Art. 143 (abono pecuniário de 1/3)", `${URL.clt}#art143`),
   CLT_146: ref("CLT", "Art. 146 (férias na rescisão; 1/12 por mês ou fração > 14 dias)", `${URL.clt}#art146`),
@@ -130,6 +132,7 @@ export const REF = {
   L8212_28_7: ref("Lei 8.212/1991", "Art. 28, § 7º (13º integra o salário de contribuição)", `${URL.l8212}#art28`),
   L7713_6_V: ref("Lei 7.713/1988", "Art. 6º, V (isenção de IR sobre aviso prévio e indenização por despedida)", `${URL.l7713}#art6`),
   L15270_13: ref("Lei 9.250/1995 (red. Lei 15.270/2025)", "Art. 3º-A, § 3º (redução também no 13º)", URL.l15270),
+  L605_6: ref("Lei 605/1949", "Art. 6º (falta injustificada na semana tira a remuneração do repouso)", `${URL.l605}#art6`),
   L605_7: ref("Lei 605/1949", "Art. 7º (remuneração do repouso semanal, com horas extras habituais)", `${URL.l605}#art7`),
   L12506_1: ref("Lei 12.506/2011", "Art. 1º (aviso prévio: 30 dias + 3 por ano, até 90)", URL.l12506),
 } as const;

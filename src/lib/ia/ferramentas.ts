@@ -11,6 +11,7 @@ import { calcularFerias, entradaFeriasSchema } from "@/lib/calculos/ferias";
 import { calcularHorasExtras, entradaHorasExtrasSchema } from "@/lib/calculos/horas-extras";
 import { calcularIntermitente, entradaIntermitenteSchema } from "@/lib/calculos/intermitente";
 import { calcularRescisao, entradaRescisaoSchema } from "@/lib/calculos/rescisao";
+import { analisarFaltas, entradaFaltasSchema } from "@/lib/calculos/faltas";
 import type { Resultado } from "@/lib/calculos/base";
 import canaisJson from "@/config/canais-oficiais.json";
 import { CALCULOS, ROTEIROS } from "./entrevistas";
@@ -20,8 +21,8 @@ const DOCUMENTOS = ["clt", "domestico", "constituicao", "fgts", "inss", "irrf", 
 export type SaidaCalculo = { resultado: Resultado } | { erro: string };
 
 /** Executa a calculadora e transforma erros em mensagens seguras e claras. */
-function executar<T>(calcular: (entrada: T) => Resultado) {
-  return async (entrada: T): Promise<SaidaCalculo> => {
+function executar<T, R = Resultado>(calcular: (entrada: T) => R) {
+  return async (entrada: T): Promise<{ resultado: R } | { erro: string }> => {
     try {
       return { resultado: calcular(entrada) };
     } catch (e) {
@@ -115,5 +116,12 @@ export const ferramentas = {
     description: "Calcula o pagamento de uma convocação de trabalho intermitente.",
     inputSchema: entradaIntermitenteSchema,
     execute: executar(calcularIntermitente),
+  }),
+
+  analisarFaltas: tool({
+    description:
+      "Diz, por regra fixa, o efeito de faltas sem justificativa: se o mês ainda conta para o 13º (15 dias ou mais de trabalho) e quantos dias de férias sobram (CLT art. 130). Use sempre que alguém contar um caso de faltas. Copie as conclusões; não faça a conta por conta própria.",
+    inputSchema: entradaFaltasSchema,
+    execute: executar(analisarFaltas),
   }),
 };

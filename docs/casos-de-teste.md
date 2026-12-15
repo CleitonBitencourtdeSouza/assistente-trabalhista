@@ -48,6 +48,13 @@ Tabelas: INSS 2026 (Portaria MPS/MF 13/2026), IRRF (Lei 11.482 art. 1º XII) + r
 | Intermitente R$ 10/h, 40h em 5 dias, 1 descanso | remuneração 400,00; DSR 80,00; férias 40,00 + 13,33; 13º 40,00; INSS 43,00; líquido 530,33 |
 | Intermitente R$ 7/h | recusado (mínimo horário 2026: R$ 7,37) |
 
+## Faltas (efeito no 13º e nas férias)
+| Caso | Resultado |
+|---|---|
+| 16 faltas em fev/2027 (28 dias) | sobram 12 dias: o mês não conta, perde 1/12 do 13º; férias caem para 18 dias (só essas faltas no período) |
+| 16 faltas em mar/2027 (31 dias) | sobram 15 dias: o mês conta para o 13º |
+| 16 no mês, 24 no período aquisitivo | férias de 12 dias; com 33 ou mais, perde o direito às férias |
+
 ## Decisões que precisam do seu olhar
 1. **Pedido de demissão com < 12 meses:** seguimos o texto da CLT (sem férias proporcionais) e avisamos sobre a Súmula 261 do TST. Prefere seguir a súmula?
 2. **Aviso prévio indenizado:** sem INSS e sem IRRF; com FGTS.
@@ -55,3 +62,4 @@ Tabelas: INSS 2026 (Portaria MPS/MF 13/2026), IRRF (Lei 11.482 art. 1º XII) + r
 4. **Férias:** INSS calculado só sobre férias + 1/3, como no recibo de férias, e não sobre o total do mês.
 5. **1ª parcela do 13º:** para quem trabalhou o ano todo, usamos metade da remuneração (salário + média de variáveis).
 6. **Saldo de salário:** mês comercial de 30 dias. Quem sai no último dia do mês recebe 30 dias.
+7. **Faltas e 13º:** "15 dias de trabalho" contado como dias do mês menos as faltas. Se a empresa também tira o repouso semanal das semanas com falta (Lei 605, art. 6º), sobram menos dias. O chat avisa, mas o cálculo não desconta o repouso. Concorda?

@@ -64,6 +64,8 @@ const SINONIMOS: Record<string, string[]> = {
   "44": ["quarenta", "quatro"],
   divisor: ["salario-hora"],
   avulso: ["avulsos"],
+  falta: ["ausencia", "fracao", "quinze", "dias", "trabalho"],
+  faltou: ["falta", "ausencia", "fracao", "quinze", "dias", "trabalho"],
 };
 
 export function normalizar(s: string): string {
@@ -84,6 +86,20 @@ function radical(t: string): string {
   if (/\d|-/.test(t)) return t;
   const singular = t.length > 3 && t.endsWith("s") ? t.slice(0, -1) : t;
   return singular.slice(0, 6);
+}
+
+// As chaves passam pelo mesmo radical das palavras da consulta (antes, chaves
+// com mais de 6 letras, como "demissao", nunca eram encontradas).
+let sinonimosPorRadical: Map<string, string[]> | null = null;
+function sinonimosDe(t: string): string[] {
+  if (!sinonimosPorRadical) {
+    sinonimosPorRadical = new Map();
+    for (const [chave, lista] of Object.entries(SINONIMOS)) {
+      const r = radical(normalizar(chave));
+      sinonimosPorRadical.set(r, [...new Set([...(sinonimosPorRadical.get(r) ?? []), ...lista])]);
+    }
+  }
+  return sinonimosPorRadical.get(t) ?? [];
 }
 
 export function tokenizar(texto: string): string[] {
@@ -166,7 +182,7 @@ export function buscar(consulta: string, opcoes: OpcoesBusca = {}): (Trecho & { 
   const termos = new Map<string, number>(); // termo -> peso
   for (const t of base) termos.set(t, 1);
   for (const t of base) {
-    for (const s of SINONIMOS[t] ?? []) if (!termos.has(radical(s))) termos.set(radical(s), 0.6);
+    for (const s of sinonimosDe(t)) if (!termos.has(radical(s))) termos.set(radical(s), 0.6);
   }
   if (termos.size === 0) return [];
 

@@ -25,6 +25,7 @@ const PASSOS: Record<string, string> = {
   calcularRescisao: "Calculando rescisão",
   calcularHorasExtras: "Calculando horas extras",
   calcularIntermitente: "Calculando convocação",
+  analisarFaltas: "Analisando o efeito das faltas",
 };
 
 function mensagemDeErro(erro: Error): string {
@@ -96,7 +97,12 @@ export default function Pagina() {
 
         <div className="space-y-3">
           {messages.map((m) => (
-            <Mensagem key={m.id} mensagem={m} />
+            <Mensagem
+              key={m.id}
+              mensagem={m}
+              mostrarAcoes={m.id === messages[messages.length - 1]?.id && !ocupado}
+              onAcao={enviar}
+            />
           ))}
           {status === "submitted" && <p className="animate-pulse px-1 text-xs text-gray-500">Pensando…</p>}
           {error && (
@@ -149,7 +155,32 @@ export default function Pagina() {
   );
 }
 
-function Mensagem({ mensagem }: { mensagem: UIMessage }) {
+// Ofertas de próximo passo mostradas pelo código (não dependem da IA lembrar
+// de oferecer): depois de analisar faltas, oferece os cálculos ligados ao caso.
+const ACOES_APOS: Record<string, { rotulo: string; texto: string }[]> = {
+  analisarFaltas: [
+    { rotulo: "Calcular as férias", texto: "Quero calcular as férias desse funcionário, considerando essas faltas." },
+    { rotulo: "Calcular o 13º", texto: "Quero calcular o 13º desse funcionário, considerando essas faltas." },
+  ],
+};
+
+function Mensagem({
+  mensagem,
+  mostrarAcoes,
+  onAcao,
+}: {
+  mensagem: UIMessage;
+  mostrarAcoes: boolean;
+  onAcao: (texto: string) => void;
+}) {
+  const acoes = mostrarAcoes
+    ? mensagem.parts.flatMap((p) => {
+        const parte = p as { type: string; state?: string };
+        return parte.type.startsWith("tool-") && parte.state === "output-available"
+          ? (ACOES_APOS[parte.type.slice(5)] ?? [])
+          : [];
+      })
+    : [];
   if (mensagem.role === "user") {
     return (
       <div className="flex justify-end">
@@ -191,6 +222,20 @@ function Mensagem({ mensagem }: { mensagem: UIMessage }) {
         }
         return null;
       })}
+      {acoes.length > 0 && (
+        <div className="flex flex-wrap gap-2 pt-1">
+          {acoes.map((a) => (
+            <button
+              key={a.rotulo}
+              type="button"
+              onClick={() => onAcao(a.texto)}
+              className="rounded-full border border-marca-100 bg-white px-3 py-1.5 text-xs font-medium text-marca-800 shadow-sm hover:bg-marca-50"
+            >
+              {a.rotulo}
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
