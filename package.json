@@ -8,8 +8,9 @@
     "start": "next start",
     "lint": "eslint",
     "fontes:baixar": "tsx scripts/baixar-fontes.ts",
-    "fontes:base": "tsx scripts/gerar-base.ts",
-    "test": "vitest run"
+    "fontes:base": "tsx scripts/gerar-base.ts && tsx scripts/gerar-fontes-md.ts",
+    "test": "vitest run",
+    "fontes:md": "tsx scripts/gerar-fontes-md.ts"
   },
   "dependencies": {
     "@ai-sdk/google": "^4.0.139",
