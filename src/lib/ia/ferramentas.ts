@@ -15,7 +15,7 @@ import type { Resultado } from "@/lib/calculos/base";
 import canaisJson from "@/config/canais-oficiais.json";
 import { CALCULOS, ROTEIROS } from "./entrevistas";
 
-const DOCUMENTOS = ["clt", "domestico", "constituicao", "fgts", "inss", "irrf", "13", "esocial"] as const;
+const DOCUMENTOS = ["clt", "domestico", "constituicao", "fgts", "inss", "irrf", "13", "esocial", "jornada", "mte"] as const;
 
 export type SaidaCalculo = { resultado: Resultado } | { erro: string };
 
@@ -38,7 +38,7 @@ function executar<T>(calcular: (entrada: T) => Resultado) {
 export const ferramentas = {
   buscarFontes: tool({
     description:
-      "Busca trechos nas fontes oficiais (CF art. 7º, CLT, LC 150, leis do 13º, FGTS, INSS, IRRF, estágio, temporário, DSR, aviso prévio, Decreto 10.854, Portaria do INSS 2026 e Manual do eSocial). Use antes de responder qualquer dúvida. Use palavras da lei; refaça a busca com outros termos se não achar.",
+      "Busca trechos nas fontes oficiais (CF art. 7º, CLT, LC 150, leis do 13º, FGTS, INSS, IRRF, estágio, temporário, DSR, aviso prévio, Decreto 10.854, Portaria do INSS 2026, Manual do eSocial e as novas regras do fim da escala 6x1: Emenda Constitucional 141/2026, Decreto 13.173/2026 e Portarias MTE 2.041/2026 e 2.141/2026, já com as alterações da Portaria MTE 2.184/2026). Documento 'jornada' = EC 141 + Decreto 13.173 + portarias MTE; 'mte' = só as portarias do MTE. Use antes de responder qualquer dúvida. Use palavras da lei; refaça a busca com outros termos se não achar.",
     inputSchema: z.object({
       consulta: z.string().min(2).describe("Palavras-chave ou artigo, ex.: 'abono pecuniário férias' ou 'art. 484-A CLT'"),
       documento: z

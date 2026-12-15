@@ -30,6 +30,9 @@ function respostaDeErro(status: number, mensagem: string) {
   return Response.json({ erro: mensagem }, { status });
 }
 
+const MAX_PASSOS = 8;
+const MAX_BUSCAS = 4; // buscas nas fontes por resposta
+
 export async function POST(req: Request) {
   const limite = await verificarLimite(ipDe(req));
   if (!limite.permitido) {
@@ -71,7 +74,18 @@ export async function POST(req: Request) {
     instructions: instrucoesDoSistema(hoje),
     messages: await convertToModelMessages(recentes),
     tools: ferramentas,
-    stopWhen: isStepCount(8),
+    stopWhen: isStepCount(MAX_PASSOS),
+    // Garante que a conversa termina com texto: o modelo às vezes insiste em
+    // buscar de novo (ex.: procurando o número que "lembra" em vez do que a
+    // fonte diz) e esgotava os passos sem responder.
+    prepareStep: ({ stepNumber, steps }) => {
+      if (stepNumber >= MAX_PASSOS - 1) return { toolChoice: "none" };
+      const buscas = steps.flatMap((p) => p.toolCalls).filter((c) => c.toolName === "buscarFontes").length;
+      if (buscas >= MAX_BUSCAS) {
+        return { activeTools: (Object.keys(ferramentas) as (keyof typeof ferramentas)[]).filter((n) => n !== "buscarFontes") };
+      }
+      return undefined;
+    },
     temperature: 0.2,
     maxRetries: 4, // o plano gratuito às vezes responde 503 (alta demanda)
   });

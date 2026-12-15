@@ -5,7 +5,7 @@
   "introducao": "Vou te fazer algumas perguntas, uma de cada vez, para calcular as horas extras do mês.",
   "perguntas": [
     { "campo": "salarioMensal", "pergunta": "Qual o salário mensal? (ou, se for horista, o valor da hora)" },
-    { "campo": "divisor", "pergunta": "Qual a jornada semanal do contrato? (44h → divisor 220; 40h → 200; 36h → 180)" },
+    { "campo": "divisor", "pergunta": "Qual a jornada semanal do contrato? (44h → divisor 220; 42h → 210; 40h → 200; 36h → 180)", "ajuda": "Para meses a partir de 16/12/2026, a EC 141/2026 reduz a jornada normal: o Decreto 13.173/2026, art. 5º, manda usar o divisor 210 enquanto o limite for 42 horas semanais e 200 quando for 40, ou um divisor menor se a jornada do contrato for menor (vale o mais favorável ao empregado). Busque a fonte antes de explicar." },
     { "campo": "horasExtras", "pergunta": "Quantas horas extras no mês e com qual adicional? (ex.: 10h a 50% e 4h a 100% em domingo/feriado)", "ajuda": "O mínimo legal é 50%; a convenção coletiva pode prever mais." },
     { "campo": "diasUteis", "pergunta": "Quantos dias úteis teve o mês?" },
     { "campo": "domingosEFeriados", "pergunta": "Quantos domingos e feriados teve o mês?" },

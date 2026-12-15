@@ -55,6 +55,15 @@ const SINONIMOS: Record<string, string[]> = {
   demitida: ["dispensa", "estabilidade", "confirmacao"],
   emprego: ["empregaticio", "empregado"],
   vinculo: ["empregaticio"],
+  "6x1": ["repouso", "semanal", "dois", "dias", "duracao"],
+  "5x2": ["repouso", "semanal", "dois", "dias", "duracao"],
+  escala: ["repouso", "semanal", "duracao"],
+  jornada: ["duracao", "trabalho", "normal"],
+  "40": ["quarenta"],
+  "42": ["quarenta", "duas"],
+  "44": ["quarenta", "quatro"],
+  divisor: ["salario-hora"],
+  avulso: ["avulsos"],
 };
 
 export function normalizar(s: string): string {
@@ -122,12 +131,14 @@ function artigoCitado(consulta: string): { numero: string; letra?: string } | nu
 const FILTRO_DOCUMENTO: Record<string, RegExp> = {
   clt: /^clt$/,
   domestico: /^lc150$/,
-  constituicao: /^cf88$/,
+  constituicao: /^(cf88|ec141)$/,
   fgts: /^l8036$/,
   inss: /^(l8212|pimpsmf13)$/,
   irrf: /^(l7713|l9250|l11482|l15270)$/,
   "13": /^(l4090|l4749|d10854)$/,
   esocial: /^mos$/,
+  jornada: /^(cf88|ec141|d13173|pmte2041|pmte2141)$/,
+  mte: /^(pmte2041|pmte2141)$/,
 };
 
 // Como o usuário costuma citar cada documento (palavra inteira, para "130" não virar "13").
@@ -140,6 +151,8 @@ const DOCUMENTO_CITADO: Record<string, RegExp> = {
   irrf: /imposto de renda|\birrf\b/,
   "13": /\b13o?\b|decimo terceiro|4\.?090|4\.?749/,
   esocial: /esocial|\bmos\b/,
+  jornada: /emenda|\bec\s*141\b|13\.?173/,
+  mte: /portaria|\bmte\b|2\.?041|2\.?141|2\.?184/,
 };
 
 export type OpcoesBusca = { limite?: number; documento?: keyof typeof FILTRO_DOCUMENTO };

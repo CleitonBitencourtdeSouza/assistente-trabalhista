@@ -36,6 +36,35 @@ describe("busca nas fontes oficiais", () => {
     expect(r.every((t) => t.fonteId === "mos")).toBe(true);
   });
 
+  it("escala 5x2 / fim da 6x1 → EC 141/2026", () => {
+    expect(top("quando a escala 5x2 entra em vigor", 5).some((x) => x.startsWith("ec141"))).toBe(true);
+    expect(top("fim da escala 6x1", 5).some((x) => x.startsWith("ec141"))).toBe(true);
+  });
+
+  it("divisor do salário-hora com 40 horas → Decreto 13.173 e Portaria MTE 2.041", () => {
+    const r = top("divisor salário-hora 40 horas", 5);
+    expect(r).toContain("d13173 Art. 5º");
+    expect(r).toContain("pmte2041 Art. 10");
+  });
+
+  it("artigo de portaria citado → Portaria MTE 2.041", () => {
+    expect(top("art. 11 portaria 2041", 3).some((x) => x.startsWith("pmte2041 Art. 11"))).toBe(true);
+  });
+
+  it("DSR do avulso traz só a redação vigente (Portaria MTE 2.184)", () => {
+    const r = buscar("repouso semanal trabalhadores avulsos", { documento: "mte", limite: 5 });
+    const art11 = r.find((t) => t.texto.includes("avulsos"));
+    expect(art11?.texto).toContain("19,05%");
+    expect(art11?.texto).toContain("Portaria MTE nº 2184");
+    expect(art11?.texto).not.toContain("acréscimo de um sexto");
+  });
+
+  it("filtro por documento (portarias do MTE)", () => {
+    const r = buscar("telefonistas regime especial", { documento: "mte", limite: 3 });
+    expect(r.length).toBeGreaterThan(0);
+    expect(r.every((t) => t.fonteId.startsWith("pmte"))).toBe(true);
+  });
+
   it("consulta vazia ou só stopwords não retorna nada", () => {
     expect(buscar("o que é de")).toEqual([]);
   });

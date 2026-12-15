@@ -23,7 +23,7 @@ Um assistente com regras que nunca podem ser quebradas:
 
 | Regra | Como foi garantida |
 |---|---|
-| Só responde com fontes oficiais | Busca (RAG) numa base com 2.502 trechos de 19 documentos oficiais (Planalto, gov.br). Fora disso: _"Não encontrei isso nas fontes oficiais da minha base."_ |
+| Só responde com fontes oficiais | Busca (RAG) numa base com 2.563 trechos de 23 documentos oficiais (Planalto, gov.br), incluindo a EC 141/2026 (fim da escala 6x1), o Decreto 13.173/2026 e as Portarias MTE 2.041 e 2.141/2026 já com as alterações da Portaria MTE 2.184/2026. Fora disso: _"Não encontrei isso nas fontes oficiais da minha base."_ |
 | Mudanças futuras não viram "previsão" | Perguntas sobre propostas (ex.: fim da escala 6x1) mostram a regra vigente e links **oficiais** para acompanhar (Câmara, Senado, DOU, MTE, eSocial), configurados em [`src/config/canais-oficiais.json`](src/config/canais-oficiais.json) |
 | Toda resposta cita a fonte | Cada trecho guarda documento, artigo, link (com âncora do artigo) e data de conferência |
 | **A IA nunca faz conta** | Cálculos em funções TypeScript determinísticas, com **92 testes automáticos** conferidos à mão. O resultado aparece num cartão desenhado direto do retorno da função: os números nem passam pela IA |
@@ -100,6 +100,11 @@ src/
   conta à mão_ estava errada, não o código.
 - **Conferir a fonte primária muda o resultado.** O regulamento antigo do 13º (Decreto 57.155/1965)
   está revogado. O vigente (Decreto 10.854/2021) traz regras que mudam o cálculo do adiantamento.
+- **O modelo "lembra" da lei antiga.** Mesmo com o trecho da CF dizendo 40 horas, a IA insistia
+  em 44 e chegou a gastar todas as buscas procurando o número que lembrava. Resolvido com regra de
+  copiar números do trecho, limite de buscas e um último passo que obriga a responder.
+- **PDF compilado esconde texto revogado.** Nas portarias do MTE a redação antiga vem riscada; o
+  risco some na extração. O gerador descarta o item anterior quando o seguinte diz "(Redação dada...)".
 - **Separar "quem conversa" de "quem calcula"** deixa a IA útil sem deixar que ela erre contas.
 
 ## Limites conhecidos
