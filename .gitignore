@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# fontes oficiais baixadas (regeneráveis com npm run fontes:baixar)
+/fontes/brutos/
